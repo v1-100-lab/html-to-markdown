@@ -9,6 +9,7 @@ import (
 	"github.com/JohannesKaufmann/html-to-markdown/v2/converter"
 	"github.com/JohannesKaufmann/html-to-markdown/v2/plugin/base"
 	"github.com/JohannesKaufmann/html-to-markdown/v2/plugin/commonmark"
+	"github.com/JohannesKaufmann/html-to-markdown/v2/plugin/saveimages"
 	"github.com/JohannesKaufmann/html-to-markdown/v2/plugin/strikethrough"
 	"github.com/JohannesKaufmann/html-to-markdown/v2/plugin/table"
 	"github.com/andybalholm/cascadia"
@@ -113,6 +114,19 @@ func (cli *CLI) convert(input []byte) ([]byte, error) {
 				table.WithPresentationTables(cli.config.tablePresentationTables),
 				table.WithNewlineBehavior(table.NewlineBehavior(cli.config.tableNewlineBehavior)),
 				table.WithCellPaddingBehavior(table.CellPaddingBehavior(cli.config.tableCellPaddingBehavior)),
+			),
+		)
+	}
+
+	if cli.config.enablePluginSaveimages {
+		conv.Register.Plugin(
+			saveimages.NewSaveimagesPlugin(
+				saveimages.WithRoot(cli.config.saveimagesRoot),
+				saveimages.WithBase(cli.config.saveimagesBase),
+				saveimages.WithExtensions(cli.config.saveimagesExts),
+				saveimages.WithFlat(cli.config.saveimagesFlat),
+				saveimages.WithURL(cli.config.saveimagesURL),
+				saveimages.WithMarkdownPath(cli.config.outputFilepath),
 			),
 		)
 	}

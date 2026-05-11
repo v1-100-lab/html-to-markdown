@@ -95,6 +95,14 @@ func (cli *CLI) initFlags(progname string) {
 	cli.flags.BoolVar(&cli.config.tablePresentationTables, "opt-table-presentation-tables", false, `[for --plugin-table] whether tables with role="presentation" should be converted`)
 	cli.flags.StringVar(&cli.config.tableNewlineBehavior, "opt-table-newline-behavior", "", `[for --plugin-table] how tables containing newlines should be handled: "skip" or "preserve"`)
 	cli.flags.StringVar(&cli.config.tableCellPaddingBehavior, "opt-table-cell-padding-behavior", "", `[for --plugin-table] whether cells in the tables should include extra padding for visual continuity: "aligned", "minimal", or "none"`)
+
+	// saveimages plugin
+	cli.flags.BoolVar(&cli.config.enablePluginSaveimages, "plugin-saveimages", false, "enable the plugin to save images locally")
+	cli.flags.StringVar(&cli.config.saveimagesRoot, "opt-saveimages-root", "", `[for --plugin-saveimages] root directory to save images (required)`)
+	cli.flags.StringVar(&cli.config.saveimagesBase, "opt-saveimages-base", "_images", `[for --plugin-saveimages] base subdirectory for images (default: "_images")`)
+	cli.flags.StringVar(&cli.config.saveimagesExts, "opt-saveimages-exts", "png,jpg,jpeg,webp,gif,bmp", `[for --plugin-saveimages] comma-separated list of image extensions to process`)
+	cli.flags.BoolVar(&cli.config.saveimagesFlat, "opt-saveimages-flat", false, `[for --plugin-saveimages] use flat folder structure instead of mirroring URL path`)
+	cli.flags.StringVar(&cli.config.saveimagesURL, "opt-saveimages-url", "", `[for --plugin-saveimages] source URL of the HTML page being converted`)
 }
 
 func (cli *CLI) parseFlags(args []string) error {
@@ -123,6 +131,11 @@ func (cli *CLI) parseFlags(args []string) error {
 	}
 	if cli.config.tableCellPaddingBehavior != "" && !cli.config.enablePluginTable {
 		return fmt.Errorf("--opt-table-cell-padding-behavior requires --plugin-table to be enabled")
+	}
+
+	// Validate saveimages plugin flags
+	if cli.config.enablePluginSaveimages && cli.config.saveimagesRoot == "" {
+		return fmt.Errorf("--opt-saveimages-root is required when --plugin-saveimages is enabled")
 	}
 
 	// TODO: use constant for flag name & use formatFlag

@@ -19,9 +19,13 @@
 
 
 # - - - - - Project Specific - - - - - #
+# - - - - - Project Specific - - - - - #
 
 NOTES.md
 .tmp
 
 
 dist/
+
+# - - - - - - - Pi Specific - - - - - - #
+.pi-lens/

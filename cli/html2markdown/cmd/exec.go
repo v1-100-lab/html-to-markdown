@@ -47,6 +47,13 @@ type Config struct {
 	tablePresentationTables  bool
 	tableNewlineBehavior     string
 	tableCellPaddingBehavior string
+
+	enablePluginSaveimages bool
+	saveimagesRoot         string
+	saveimagesBase         string
+	saveimagesExts         string
+	saveimagesFlat         bool
+	saveimagesURL          string
 }
 
 // Release holds the information (from the 3 ldflags) that goreleaser sets.
